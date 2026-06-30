@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/hashnut/hashnut-go-sdk/model"
+	"github.com/nuttybounty/hashnut-sdk-go/model"
 )
 
 const (

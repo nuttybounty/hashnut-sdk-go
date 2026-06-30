@@ -1,3 +1,3 @@
-module github.com/hashnut/hashnut-go-sdk
+module github.com/nuttybounty/hashnut-sdk-go
 
 go 1.21

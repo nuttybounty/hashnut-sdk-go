@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"log"
 
-	hashnut "github.com/hashnut/hashnut-go-sdk"
-	"github.com/hashnut/hashnut-go-sdk/model"
+	hashnut "github.com/nuttybounty/hashnut-sdk-go"
+	"github.com/nuttybounty/hashnut-sdk-go/model"
 )
 
 func Example_createAndQueryOrder() {
