@@ -131,7 +131,7 @@ func (c *Client) CancelOrder(req *model.CancelOrderRequest) error {
 // QueryChains returns all supported chain info.
 func (c *Client) QueryChains() ([]model.ChainInfo, error) {
 	var resp model.DataResponse[[]model.ChainInfo]
-	if err := c.doPost("/config/queryAllChainInfo", struct{}{}, &resp); err != nil {
+	if err := c.doPost("/config/chains", struct{}{}, &resp); err != nil {
 		return nil, err
 	}
 	return resp.Data, nil
@@ -140,7 +140,16 @@ func (c *Client) QueryChains() ([]model.ChainInfo, error) {
 // QueryCoins returns all supported coin info.
 func (c *Client) QueryCoins() ([]model.CoinInfo, error) {
 	var resp model.DataResponse[[]model.CoinInfo]
-	if err := c.doPost("/config/queryAllCoinInfo", struct{}{}, &resp); err != nil {
+	if err := c.doPost("/config/coins", struct{}{}, &resp); err != nil {
+		return nil, err
+	}
+	return resp.Data, nil
+}
+
+// QueryFiats returns all supported fiat currencies.
+func (c *Client) QueryFiats() ([]model.FiatInfo, error) {
+	var resp model.DataResponse[[]model.FiatInfo]
+	if err := c.doPost("/config/fiats", struct{}{}, &resp); err != nil {
 		return nil, err
 	}
 	return resp.Data, nil

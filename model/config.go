@@ -15,6 +15,13 @@ type ChainInfo struct {
 	ChainID              int64  `json:"chainId"`
 }
 
+// FiatInfo represents a supported fiat currency.
+type FiatInfo struct {
+	FiatCode    string `json:"fiatCode"`
+	Description string `json:"description"`
+	Enabled     bool   `json:"enabled"`
+}
+
 // CoinInfo represents a supported cryptocurrency.
 type CoinInfo struct {
 	ID              int    `json:"id"`
