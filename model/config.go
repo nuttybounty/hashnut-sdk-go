@@ -3,7 +3,7 @@ package model
 // ChainInfo represents a supported blockchain.
 type ChainInfo struct {
 	ID                   int    `json:"id"`
-	Chain                string `json:"chain"`
+	BlockChain           string `json:"chain"`
 	ChainDesc            string `json:"chainDesc"`
 	BaseChainSymbol      string `json:"baseChainSymbol"`
 	BaseChainCoin        string `json:"baseChainCoin"`
@@ -25,9 +25,8 @@ type FiatInfo struct {
 // CoinInfo represents a supported cryptocurrency.
 type CoinInfo struct {
 	ID              int    `json:"id"`
-	Chain           string `json:"chain"`
-	ChainCode       string `json:"chainCode"`
-	CoinCode        string `json:"coinCode"`
+	BlockChain      string `json:"blockChain"`
+	TokenSymbol     string `json:"tokenSymbol"`
 	ContractAddress string `json:"contractAddress"`
 	CoinDesc        string `json:"coinDesc"`
 	IsToken         bool   `json:"isToken"`

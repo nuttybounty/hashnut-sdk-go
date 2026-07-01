@@ -5,15 +5,15 @@ type CreateOrderRequest struct {
 	AccessKeyID     string `json:"accessKeyId"`
 	MerchantOrderID string `json:"merchantOrderId"`
 	MerchantChannel string `json:"merchantChannel,omitempty"`
-	ChainCode       string `json:"chainCode"`
-	CoinCode        string `json:"coinCode"`
+	BlockChain      string `json:"blockChain"`
+	TokenSymbol     string `json:"tokenSymbol"`
 	Amount          string `json:"amount"`
 	SplitterAddress string `json:"splitterAddress"`
 	Subject         string `json:"subject,omitempty"`
 	Remark          string `json:"remark,omitempty"`
 	Param1          string `json:"param1,omitempty"`
 	Param2          string `json:"param2,omitempty"`
-	CallbackURL     string `json:"customCallBackUrl,omitempty"`
+	CallbackURL     string `json:"callbackUrl,omitempty"`
 	Extra           string `json:"extra,omitempty"`
 	ExpireDuration  int64  `json:"expireDuration,omitempty"` // seconds
 	PayWebType      int    `json:"payWebType,omitempty"`
@@ -32,7 +32,6 @@ type ConfirmPaidRequest struct {
 	MerchantOrderID string `json:"merchantOrderId"`
 	AccessSign      string `json:"accessSign"`
 	PayTxID         string `json:"payTxId"`
-	ChainCode       string `json:"chainCode,omitempty"`
 }
 
 // CancelOrderRequest is the request for canceling a payment order via API key.

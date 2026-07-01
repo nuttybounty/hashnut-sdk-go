@@ -29,8 +29,8 @@ func main() {
     order, err := client.CreateOrder(&model.CreateOrderRequest{
         AccessKeyID:     "your-access-key-id",
         MerchantOrderID: "order-001",
-        ChainCode:       "trc20",
-        CoinCode:        "usdt",
+        BlockChain:      "TRON",
+        TokenSymbol:     "usdt",
         Amount:          "10.00",
         SplitterAddress: "your-splitter-address",
         ExpireDuration:  600,
@@ -76,8 +76,8 @@ Creates a payment order via API key. Request is signed with HMAC-SHA256.
 order, err := client.CreateOrder(&model.CreateOrderRequest{
     AccessKeyID:     "your-access-key-id",  // Required
     MerchantOrderID: "order-001",           // Required, unique per order
-    ChainCode:       "trc20",               // Required
-    CoinCode:        "usdt",                // Required
+    BlockChain:      "TRON",                // Required
+    TokenSymbol:     "usdt",                // Required
     Amount:          "10.00",               // Required
     SplitterAddress: "T...",                // Required, V4 split wallet address
     Subject:         "Product Name",        // Optional
@@ -108,7 +108,6 @@ err := client.ConfirmPaid(&model.ConfirmPaidRequest{
     MerchantOrderID: "order-001",
     AccessSign:      "3B08...",
     PayTxID:         "tx-hash-on-chain",
-    ChainCode:       "trc20",
 })
 ```
 
@@ -129,7 +128,7 @@ Returns all supported blockchains.
 ```go
 chains, err := client.QueryChains()
 for _, c := range chains {
-    fmt.Printf("%s - %s\n", c.Chain, c.ChainDesc)
+    fmt.Printf("%s - %s\n", c.BlockChain, c.ChainDesc)
 }
 ```
 
@@ -140,7 +139,7 @@ Returns all supported cryptocurrencies.
 ```go
 coins, err := client.QueryCoins()
 for _, c := range coins {
-    fmt.Printf("%s/%s\n", c.ChainCode, c.CoinCode)
+    fmt.Printf("%s/%s\n", c.BlockChain, c.TokenSymbol)
 }
 ```
 

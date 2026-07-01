@@ -29,8 +29,8 @@ func main() {
     order, err := client.CreateOrder(&model.CreateOrderRequest{
         AccessKeyID:     "你的AccessKeyId",
         MerchantOrderID: "order-001",
-        ChainCode:       "trc20",
-        CoinCode:        "usdt",
+        BlockChain:      "TRON",
+        TokenSymbol:     "usdt",
         Amount:          "10.00",
         SplitterAddress: "你的分账合约地址",
         ExpireDuration:  600,
@@ -76,8 +76,8 @@ client := hashnut.NewClient(secretKey, testMode,
 order, err := client.CreateOrder(&model.CreateOrderRequest{
     AccessKeyID:     "你的AccessKeyId",   // 必填
     MerchantOrderID: "order-001",         // 必填，每笔订单唯一
-    ChainCode:       "trc20",             // 必填
-    CoinCode:        "usdt",              // 必填
+    BlockChain:      "TRON",              // 必填
+    TokenSymbol:     "usdt",              // 必填
     Amount:          "10.00",             // 必填
     SplitterAddress: "T...",              // 必填，V4 分账合约地址
     Subject:         "商品名称",           // 可选
@@ -108,7 +108,6 @@ err := client.ConfirmPaid(&model.ConfirmPaidRequest{
     MerchantOrderID: "order-001",
     AccessSign:      "3B08...",
     PayTxID:         "链上交易哈希",
-    ChainCode:       "trc20",
 })
 ```
 
@@ -127,7 +126,7 @@ err := client.CancelOrder(&model.CancelOrderRequest{
 ```go
 chains, err := client.QueryChains()
 for _, c := range chains {
-    fmt.Printf("%s - %s\n", c.Chain, c.ChainDesc)
+    fmt.Printf("%s - %s\n", c.BlockChain, c.ChainDesc)
 }
 ```
 
@@ -136,7 +135,7 @@ for _, c := range chains {
 ```go
 coins, err := client.QueryCoins()
 for _, c := range coins {
-    fmt.Printf("%s/%s\n", c.ChainCode, c.CoinCode)
+    fmt.Printf("%s/%s\n", c.BlockChain, c.TokenSymbol)
 }
 ```
 

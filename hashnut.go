@@ -17,7 +17,7 @@ import (
 
 const (
 	ProductionURL = "https://defi.hashnut.io/api/v4.0.0"
-	TestnetURL    = "http://localhost:3022/api/v4.0.0"
+	TestnetURL    = "https://testnet.hashnut.io/api/v4.0.0"
 )
 
 // Client is the HashNut API client.
@@ -80,7 +80,7 @@ func NewClient(secretKey string, testMode bool, opts ...Option) *Client {
 // CreateOrder creates a payment order via API key.
 func (c *Client) CreateOrder(req *model.CreateOrderRequest) (*model.Order, error) {
 	var resp model.DataResponse[model.Order]
-	if err := c.doSigned("/pay/orders/api", req, &resp); err != nil {
+	if err := c.doSigned("/api/orders/create", req, &resp); err != nil {
 		return nil, err
 	}
 	// Build payUrl if not returned by backend
@@ -101,14 +101,14 @@ func (c *Client) buildPayURL(order *model.Order) string {
 		"?payOrderId=" + order.PayOrderID +
 		"&merchantOrderId=" + order.MerchantOrderID +
 		"&accessSign=" + order.AccessSign +
-		"&chainCode=" + order.ChainCode +
+		"&blockChain=" + order.BlockChain +
 		"&payApiVersion=4"
 }
 
 // QueryOrder queries a payment order by payOrderId + merchantOrderId + accessSign.
 func (c *Client) QueryOrder(req *model.QueryOrderRequest) (*model.Order, error) {
 	var resp model.DataResponse[model.Order]
-	if err := c.doPost("/pay/orders/query", req, &resp); err != nil {
+	if err := c.doPost("/api/orders/query", req, &resp); err != nil {
 		return nil, err
 	}
 	return &resp.Data, nil
@@ -123,7 +123,7 @@ func (c *Client) ConfirmPaid(req *model.ConfirmPaidRequest) error {
 // CancelOrder cancels a payment order via API key.
 func (c *Client) CancelOrder(req *model.CancelOrderRequest) error {
 	var resp model.BaseResponse
-	return c.doSigned("/pay/orders/cancel/api", req, &resp)
+	return c.doSigned("/api/orders/cancel", req, &resp)
 }
 
 // --- Config APIs ---

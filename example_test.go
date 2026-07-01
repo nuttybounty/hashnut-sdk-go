@@ -16,8 +16,8 @@ func Example_createAndQueryOrder() {
 	order, err := client.CreateOrder(&model.CreateOrderRequest{
 		AccessKeyID:     "your-access-key-id",
 		MerchantOrderID: "order-001",
-		ChainCode:       "trc20",
-		CoinCode:        "usdt",
+		BlockChain:      "TRON",
+		TokenSymbol:     "usdt",
 		Amount:          "10.00",
 		SplitterAddress: "TAsXR6bKbNNQuCfvustbQfQi1mQbj2a5EV",
 		ExpireDuration:  300,
@@ -48,7 +48,6 @@ func Example_createAndQueryOrder() {
 		MerchantOrderID: "order-001",
 		AccessSign:      order.AccessSign,
 		PayTxID:         "链上交易哈希",
-		ChainCode:       "trc20",
 	})
 	if err != nil {
 		log.Fatal(err)
@@ -83,6 +82,6 @@ func Example_queryConfig() {
 		log.Fatal(err)
 	}
 	for _, c := range coins {
-		fmt.Printf("币种: %s/%s\n", c.ChainCode, c.CoinCode)
+		fmt.Printf("币种: %s/%s\n", c.BlockChain, c.TokenSymbol)
 	}
 }

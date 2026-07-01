@@ -5,12 +5,11 @@ import "encoding/json"
 // Order represents a HashNut payment order.
 type Order struct {
 	PayOrderID      string      `json:"payOrderId"`
-	Chain           string      `json:"chain"`
+	BlockChain      string      `json:"blockChain"`
 	MerchantAddress string      `json:"merchantAddress"`
 	MerchantOrderID string      `json:"merchantOrderId"`
 	MerchantChannel string      `json:"merchantChannel"`
-	ChainCode       string      `json:"chainCode"`
-	CoinCode        string      `json:"coinCode"`
+	TokenSymbol     string      `json:"tokenSymbol"`
 	Amount          json.Number `json:"amount"`
 	ObtainAmount    json.Number `json:"obtainAmount"`
 	PlatformFee     json.Number `json:"platformFee"`
@@ -39,7 +38,7 @@ type Order struct {
 
 	// V4 extended fields
 	PayURL          string `json:"payUrl,omitempty"`
-	CallbackURL     string `json:"customCallBackUrl,omitempty"`
+	CallbackURL     string `json:"callbackUrl,omitempty"`
 }
 
 // OrderState constants
